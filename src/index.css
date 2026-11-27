@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* 無邊框視窗拖曳區域 */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* ===================================================
+   專業中文直排引擎樣式（Vertical-RL）
+   =================================================== */
+.vertical-stage {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-feature-settings: "vert" 1, "vrt2" 1, "palt" 0;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hanging-punctuation: allow-end;
+  user-select: text;
+}
+
+/* 兩位數數字縱中橫（Tate-chu-yoko） */
+.tcy {
+  text-combine-upright: all;
+  -webkit-text-combine: horizontal;
+}
+
+/* 隱藏原生捲軸但維持流暢橫向捲動（沉浸閱讀質感） */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 精緻細捲軸（用於抽屜面板與書櫃） */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.28);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.48);
+}
+
+/* TTS 正在朗讀段落的高雅底光提示 */
+.tts-active-paragraph {
+  background: linear-gradient(
+    to bottom,
+    rgba(212, 163, 115, 0.14),
+    rgba(212, 163, 115, 0.22),
+    rgba(212, 163, 115, 0.14)
+  );
+  border-radius: 6px;
+  transition: background 0.35s ease;
+}
+
+/* 搜尋命中關鍵字標記 */
+.search-highlight {
+  background-color: rgba(212, 163, 115, 0.38);
+  border-radius: 3px;
+  padding: 2px 0;
+}

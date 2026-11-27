@@ -1,0 +1,19 @@
+{
+  "name": "墨韻直讀 — 中文直式文字閱讀器",
+  "short_name": "墨韻直讀",
+  "description": "專為繁體中文打造的護眼直排閱讀器，支援 TXT/EPUB/MD、簡繁轉換與離線語音朗讀",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2C2C2C",
+  "theme_color": "#2C2C2C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
