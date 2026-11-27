@@ -72,9 +72,13 @@ export type ConvertMode = 'original' | 's2tw' | 'tw2s';
 /** 閱讀翻頁模式 */
 export type ReadingMode = 'paginated' | 'scroll';
 
+/** 文字排版方向（預設直式） */
+export type WritingDirection = 'vertical' | 'horizontal';
+
 /** 使用者排版與功能設定 */
 export interface ReaderSettings {
   themeId: string;
+  writingDirection: WritingDirection; // 直式（預設）或橫式
   fontFamily: string;
   fontSize: number; // px，預設 24
   lineHeight: number; // 倍率，預設 2.1

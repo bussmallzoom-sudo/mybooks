@@ -26,13 +26,23 @@
 }
 
 /* ===================================================
-   專業中文直排引擎樣式（Vertical-RL）
+   專業中文直排與橫排引擎樣式
    =================================================== */
 .vertical-stage {
   writing-mode: vertical-rl;
   -webkit-writing-mode: vertical-rl;
   text-orientation: upright;
   font-feature-settings: "vert" 1, "vrt2" 1, "palt" 0;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hanging-punctuation: allow-end;
+  user-select: text;
+}
+
+.horizontal-stage {
+  writing-mode: horizontal-tb;
+  -webkit-writing-mode: horizontal-tb;
   line-break: strict;
   word-break: normal;
   overflow-wrap: break-word;

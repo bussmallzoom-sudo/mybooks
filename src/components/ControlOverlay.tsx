@@ -146,12 +146,20 @@ export const ControlOverlay: React.FC<ControlOverlayProps> = ({
             color: theme.text,
           }}
         >
-          {/* 下一章（直排往左為前進） */}
+          {/* 左側箭頭：直式為下一章，橫式為上一章 */}
           <button
             type="button"
-            onClick={onNextChapter}
-            disabled={chapterIndex >= totalChapters - 1}
-            title="下一章"
+            onClick={
+              settings.writingDirection === 'horizontal'
+                ? onPrevChapter
+                : onNextChapter
+            }
+            disabled={
+              settings.writingDirection === 'horizontal'
+                ? chapterIndex <= 0
+                : chapterIndex >= totalChapters - 1
+            }
+            title={settings.writingDirection === 'horizontal' ? '上一章' : '下一章'}
             className="p-2 rounded-xl opacity-80 hover:opacity-100 hover:bg-white/10 disabled:opacity-25 transition-all"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -264,12 +272,20 @@ export const ControlOverlay: React.FC<ControlOverlayProps> = ({
             {Math.round(progress)}%
           </span>
 
-          {/* 上一章（直排往右為返回） */}
+          {/* 右側箭頭：直式為上一章，橫式為下一章 */}
           <button
             type="button"
-            onClick={onPrevChapter}
-            disabled={chapterIndex <= 0}
-            title="上一章"
+            onClick={
+              settings.writingDirection === 'horizontal'
+                ? onNextChapter
+                : onPrevChapter
+            }
+            disabled={
+              settings.writingDirection === 'horizontal'
+                ? chapterIndex >= totalChapters - 1
+                : chapterIndex <= 0
+            }
+            title={settings.writingDirection === 'horizontal' ? '下一章' : '上一章'}
             className="p-2 rounded-xl opacity-80 hover:opacity-100 hover:bg-white/10 disabled:opacity-25 transition-all"
           >
             <ChevronRight className="w-4 h-4" />

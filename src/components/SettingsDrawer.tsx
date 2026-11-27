@@ -124,11 +124,51 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             </div>
           </section>
 
+          {/* 1.5 排版方向（預設直式，可切換橫式） */}
+          <section>
+            <div className="flex items-center gap-2 mb-3 text-xs font-medium tracking-wider opacity-75">
+              <Type className="w-3.5 h-3.5" />
+              排版方向
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {[
+                { id: 'vertical' as const, label: '直式排版', desc: '由右至左（預設）' },
+                { id: 'horizontal' as const, label: '橫式排版', desc: '由上至下' },
+              ].map((dir) => {
+                const active = settings.writingDirection === dir.id;
+                return (
+                  <button
+                    key={dir.id}
+                    type="button"
+                    onClick={() => onUpdateSettings({ writingDirection: dir.id })}
+                    className="py-2.5 px-3 rounded-xl text-left transition-all border"
+                    style={{
+                      backgroundColor: active
+                        ? `${theme.accent}24`
+                        : theme.isDark
+                        ? 'rgba(255,255,255,0.04)'
+                        : 'rgba(0,0,0,0.04)',
+                      borderColor: active ? theme.accent : theme.borderColor,
+                    }}
+                  >
+                    <div
+                      className="text-xs font-medium"
+                      style={{ color: active ? theme.accent : theme.text }}
+                    >
+                      {dir.label}
+                    </div>
+                    <div className="text-[11px] opacity-60 mt-0.5">{dir.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
           {/* 2. 字型與排版參數 */}
           <section className="space-y-4">
             <div className="flex items-center gap-2 text-xs font-medium tracking-wider opacity-75">
               <Type className="w-3.5 h-3.5" />
-              字體與直排微調
+              字體與版面微調
             </div>
 
             {/* 字體選單 */}
